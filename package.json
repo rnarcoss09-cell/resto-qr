@@ -1,0 +1,1 @@
+{"name":"resto-qr","version":"1.0.0","description":"Commande de restaurant par QR code","main":"server.js","scripts":{"start":"node --no-warnings server.js"},"engines":{"node":">=22.5"}}

@@ -1,0 +1,21 @@
+# Déploiement Render : "New > Blueprint" puis choisir ce dépôt GitHub.
+services:
+  - type: web
+    name: resto-qr
+    runtime: docker
+    plan: starter          # un disque permanent exige une offre payante
+    disk:
+      name: data
+      mountPath: /data
+      sizeGB: 1
+    envVars:
+      - key: DB_FILE
+        value: /data/data.db
+      - key: TZ_OFFSET_MIN
+        value: "60"
+      - key: ADMIN_PASSWORD
+        sync: false        # vous le saisissez dans le tableau de bord Render
+      - key: CREATE_KEY
+        sync: false
+      - key: CONTACT
+        sync: false        # ex. WhatsApp +242 06 000 00 00 (affiché aux restaurants en attente)

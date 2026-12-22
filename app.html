@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><title>Commande QR</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f6f5f3;--card:#fff;--tx:#1c1b19;--mu:#6b6862;--ac:#c2410c;--acx:#fff;--ln:#e6e3de;--ok:#15803d;--wa:#b45309;--sh:0 1px 2px rgba(0,0,0,.05),0 4px 14px rgba(0,0,0,.04)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#161412;--card:#221f1c;--tx:#f3efe9;--mu:#a29a8f;--ln:#38332e;--ok:#4ade80;--wa:#fbbf24;--sh:none}}
+:root[data-theme="dark"]{--bg:#161412;--card:#221f1c;--tx:#f3efe9;--mu:#a29a8f;--ln:#38332e;--ok:#4ade80;--wa:#fbbf24;--sh:none}
+*{box-sizing:border-box}html{height:100%;font-size:var(--fs,16px)}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:var(--ff,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif);font-size:1rem;line-height:1.45;min-height:100%}
+main{max-width:720px;margin:0 auto;padding:16px 16px 110px}main.wide{max-width:1100px}
+.hero{padding:calc(14px + env(safe-area-inset-top,0px)) 16px 14px}.hero .wrap{max-width:1100px;margin:0 auto;display:flex;align-items:center;gap:12px}.narrow .hero .wrap{max-width:720px}
+.lg{width:52px;height:52px;border-radius:14px;background:rgba(255,255,255,.96);display:flex;align-items:center;justify-content:center;overflow:hidden;flex:none;color:#222;font-weight:800;font-size:1.4rem}.lg img{width:100%;height:100%;object-fit:contain}
+.nm{flex:1;min-width:0}.nm b{display:block;font-size:1.25rem;line-height:1.2}.nm small{opacity:.88}
+.hero em{font-style:normal;font-size:.8rem;border:1px solid currentColor;border-radius:99px;padding:3px 10px;opacity:.9;white-space:nowrap}
+h1{font-size:1.4rem;margin:.2em 0}h2{font-size:1.05rem;margin:1.4em 0 .5em;color:var(--ac)}h2[id]{scroll-margin-top:60px}
+.mu{color:var(--mu);font-size:.9rem}a{color:var(--ac)}p{margin:.2em 0}
+.card{background:var(--card);border:1px solid var(--ln);border-radius:14px;padding:12px 14px;margin:8px 0;box-shadow:var(--sh)}
+.row{display:flex;align-items:center;gap:10px;justify-content:space-between}
+button{font:inherit;border:0;border-radius:10px;padding:10px 16px;background:var(--ac);color:var(--acx);font-weight:600;cursor:pointer}
+button.g{background:transparent;color:var(--tx);border:1px solid var(--ln)}button.q{width:36px;height:36px;padding:0;font-size:1.2rem}
+input,select{font:inherit;padding:10px;border-radius:10px;border:1px solid var(--ln);background:var(--card);color:var(--tx);min-width:0}
+input[type=color]{padding:2px;height:36px;width:52px}input[type=checkbox]{width:auto}
+.bar{position:fixed;left:0;right:0;bottom:0;padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));background:var(--card);border-top:1px solid var(--ln)}
+.bar button{width:100%;max-width:688px;display:block;margin:0 auto;padding:14px;font-size:1.05rem}
+.cols,.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.stats{grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}.stats .card{margin:0}.stats b{display:block;font-size:1.35rem;color:var(--ac)}
+.tb{font-size:1.5rem;font-weight:800}
+.st{display:inline-block;padding:2px 10px;border-radius:99px;font-size:.8rem;font-weight:700;border:1px solid currentColor}
+.new{color:var(--ac)}.prep{color:var(--wa)}.ready{color:var(--ok)}.served{color:var(--mu)}
+.chips{position:sticky;top:0;z-index:5;display:flex;gap:8px;overflow-x:auto;padding:10px 0;background:var(--bg)}
+.chips a{flex:none;padding:6px 14px;border-radius:99px;background:var(--card);border:1px solid var(--ln);color:var(--tx);text-decoration:none;font-size:.9rem;font-weight:600}
+.dish{display:flex;gap:12px;align-items:flex-start}.dish .t{flex:1;min-width:0}.dish img{width:88px;height:88px;object-fit:cover;border-radius:10px;flex:none}
+.dish .row{margin-top:6px}.pr{color:var(--ac)}.out{opacity:.55}.step{display:flex;align-items:center;gap:8px}.step b{min-width:1.2em;text-align:center}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 8px}.tabs button{background:transparent;color:var(--tx);border:1px solid var(--ln)}.tabs button.on{background:var(--ac);color:var(--acx);border-color:var(--ac)}
+.bars{display:flex;align-items:flex-end;gap:6px;height:120px}.bars div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;font-size:.7rem;color:var(--mu)}
+.bars i{display:block;width:100%;background:var(--ac);border-radius:4px 4px 0 0;min-height:2px}
+.mf{display:grid;grid-template-columns:2fr 1fr 1fr;gap:8px;margin-top:8px}.mf .full{grid-column:1/-1}
+@media(max-width:560px){.mf{grid-template-columns:1fr 1fr}.mf input:first-child{grid-column:1/-1}}
+.f{display:grid;gap:12px}.sw{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:4px}.swb{width:34px;height:34px;padding:0;border-radius:50%;border:2px solid var(--card);box-shadow:0 0 0 1px var(--ln)}
+.thumb{width:56px;height:56px;object-fit:cover;border-radius:8px;flex:none}
+.qc{display:inline-block;background:#fff;padding:12px;border-radius:10px}.qh{font-size:1.5rem;font-weight:800}
+#toast{position:fixed;top:12px;left:50%;transform:translateX(-50%);color:#fff;padding:10px 16px;border-radius:10px;display:none;z-index:9}
+table{border-collapse:collapse;width:100%;font-size:.9rem}th,td{padding:8px 10px;border-bottom:1px solid var(--ln);text-align:left;white-space:nowrap}th{color:var(--mu);font-weight:600}
+@media print{.tabs,.noprint,.bar,#top{display:none}}
+</style></head>
+<body><div id="top"></div><main id="app"></main><div id="barwrap"></div><div id="toast"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>Math.round(n).toLocaleString(LOC())+' '+(cfg.currency||'FCFA');
+const ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k)||'';v===null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){return ''}};
+const toast=(m,ok)=>{const t=$('#toast');t.textContent=m;t.style.background=ok?'#15803d':'#b91c1c';t.style.display='block';clearTimeout(toast.h);toast.h=setTimeout(()=>t.style.display='none',3500)};
+const STL={new:'Reçue',prep:'En préparation',ready:'Prête',served:'Servie'},LABEL={cuisine:'Cuisine & caisse',directeur:'Gestion'};
+const P=location.pathname.split('/').filter(Boolean),slug=P[0]==='r'?P[1]:null,view=P[0]==='admin'?'admin':!slug?'create':P[2]==='cuisine'?'cuisine':P[2]==='gestion'?'directeur':'client';
+let lang=view==='create'&&/^en/.test(navigator.language||'')?'en':'fr';
+let tok=slug?ls('tok_'+slug):'',menu=[],orders=[],cfg={name:'',tagline:'',color:'#c2410c',logo:'',momo:'',currency:'FCFA',lang:'fr',font:'system',size:'md',theme:'auto'},cart={},tab=ls('tab_'+slug)||'dash',logoTmp=null,imgTmp,editId=null,lastNew=-1;
+let table=ls('table_'+slug),mine=[];try{mine=JSON.parse(ls('mine_'+slug)||'[]')}catch(e){}
+if(view==='client')document.body.className='narrow';
+const api=(m,u,b)=>fetch('/api/r/'+slug+u,{method:m,headers:{'Content-Type':'application/json',...(tok?{Authorization:'Bearer '+tok}:{})},body:b?JSON.stringify(b):undefined}).then(async r=>{const j=await r.json().catch(()=>({}));if(!r.ok){if(j.state&&j.state!=='active'&&!window.__ina){window.__ina=1;showInactive({...j,name:cfg.name,color:cfg.color,until:sub&&sub.until})}throw new Error(j.error||'Erreur')}return j});
+let sub=null;
+const okC=c=>/^#[0-9a-f]{6}$/i.test(c||'')?c:'#c2410c';
+const fg=h=>{const n=parseInt(h.slice(1),16);return(.299*(n>>16)+.587*(n>>8&255)+.114*(n&255))/255>.6?'#1a1714':'#ffffff'};
+const heroHTML=(c,label)=>{const col=okC(c.color),lg=/^data:image\//.test(c.logo||'')?`<img src="${esc(c.logo)}" alt="">`:`<span>${esc((c.name||'?').trim().charAt(0).toUpperCase())}</span>`;
+  return`<div class="hero" style="background:${col};color:${fg(col)}"><div class="wrap"><div class="lg">${lg}</div><div class="nm"><b>${esc(c.name)}</b>${c.tagline?`<small>${esc(c.tagline)}</small>`:''}</div>${label?`<em>${esc(label)}</em>`:''}</div></div>`};
+function brand(){const h=okC(cfg.color),r=document.documentElement.style;r.setProperty('--ac',h);r.setProperty('--acx',fg(h));lang=(view==='client'&&ls('lang_'+slug))||cfg.lang||'fr';document.documentElement.lang=lang;look(cfg);document.title=(cfg.name||'Commande')+' – Commande';if(slug)$('#top').innerHTML=heroHTML(cfg,LABEL[view])}
+
+const FONTS={system:['Moderne (système)','system-ui,-apple-system,"Segoe UI",Roboto,sans-serif',''],inter:['Inter','"Inter",system-ui,sans-serif','Inter:wght@400;600;800'],poppins:['Poppins','"Poppins",system-ui,sans-serif','Poppins:wght@400;600;800'],montserrat:['Montserrat','"Montserrat",system-ui,sans-serif','Montserrat:wght@400;600;800'],nunito:['Nunito (arrondie)','"Nunito",system-ui,sans-serif','Nunito:wght@400;600;800'],playfair:['Playfair Display (élégante)','"Playfair Display",Georgia,serif','Playfair+Display:wght@400;600;800'],lora:['Lora (classique)','"Lora",Georgia,serif','Lora:wght@400;600;700']};
+const SIZES={sm:14,md:16,lg:18,xl:20};
+function LOC(){return lang==='en'?'en-GB':'fr-FR'}
+function look(c){const f=FONTS[c.font]||FONTS.system,r=document.documentElement;r.style.setProperty('--ff',f[1]);
+  if(f[2]&&!document.getElementById('gf-'+c.font)){const l=document.createElement('link');l.id='gf-'+c.font;l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family='+f[2]+'&display=swap';document.head.appendChild(l)}
+  const sz=(view==='client'&&ls('size_'+slug))||c.size||'md';r.style.setProperty('--fs',(SIZES[sz]||16)+'px');
+  if(c.theme==='light'||c.theme==='dark')r.setAttribute('data-theme',c.theme);else r.removeAttribute('data-theme')}
+/* traduction : phrases exactes + quelques modèles ; le contenu saisi par le restaurant n'est jamais traduit */
+const EN={
+'Votre numéro de table':'Your table number','Indiquez d’abord votre numéro de table.':'Please enter your table number first.','Vos commandes':'Your orders','Aucune commande pour l’instant.':'No orders yet.','Le menu arrive bientôt.':'The menu is coming soon.','Épuisé':'Sold out','Remettre':'Restore',
+'Ou payez en espèces quand le serveur apporte l’addition.':'Or pay in cash when the waiter brings the bill.','Reçue':'Received','En préparation':'Preparing','Prête':'Ready','Servie':'Served','Restaurant introuvable':'Restaurant not found',
+'Commande invalide':'Invalid order','Accès refusé':'Access denied','Code incorrect':'Incorrect code','Trop de commandes, patientez':'Too many orders, please wait','Photo invalide ou trop lourde':'Invalid or too large photo',
+'Le son retentit à chaque nouvelle commande.':'A sound plays for each new order.','💰 Additions à encaisser':'💰 Bills to collect','À servir':'To serve','Préparer':'Start','Espèces reçues':'Cash received','Mobile Money reçu':'Mobile Money received','Aucune addition en attente.':'No bills pending.',
+'Écran cuisine':'Kitchen screen','Ouvrez le lien privé de la cuisine, donné par le directeur (Gestion › QR code).':'Open the private kitchen link provided by the manager (Management › QR code).','Je suis le directeur':'I am the manager','Lien invalide':'Invalid link','Demandez le nouveau lien au directeur.':'Ask the manager for the new link.',
+'Cuisine & caisse':'Kitchen & cashier','Gestion':'Management','Aperçu':'Preview','Espace de gestion':'Management area','Mot de passe de gestion':'Management password','Entrer':'Enter','Déconnexion':'Log out',
+'📊 Tableau de bord':'📊 Dashboard','⚙️ Paramètres':'⚙️ Settings','Ventes du jour':'Sales today','Commandes du jour':'Orders today','Panier moyen':'Average order','En cours':'In progress','Espèces encaissées':'Cash collected','Mobile Money encaissé':'Mobile Money collected','Non encaissé':'Not collected',
+'Ventes par heure (aujourd’hui)':'Sales per hour (today)','Ventes des 7 derniers jours':'Sales, last 7 days','Plats les plus commandés':'Most ordered dishes','Pas encore de commande aujourd’hui.':'No orders yet today.','Dernières commandes':'Latest orders','Aucune commande aujourd’hui.':'No orders today.','Espèces':'Cash','Non payé':'Unpaid',
+'Ajouter un plat':'Add a dish','Nom du plat':'Dish name','Prix':'Price','Catégorie':'Category','Description (facultatif)':'Description (optional)','Photo (facultatif)':'Photo (optional)','Disponible':'Available','Enregistrer':'Save','Annuler':'Cancel','Retirer la photo':'Remove photo','Modifier':'Edit','Supprimer':'Delete',
+'Menu vide : ajoutez votre premier plat ci-dessus.':'Empty menu: add your first dish above.','Nom et prix requis':'Name and price required','Photo retirée à l’enregistrement':'Photo will be removed on save','Supprimer ce plat ?':'Delete this dish?',
+'Identité':'Identity','Nom du restaurant':'Restaurant name','Slogan (facultatif)':'Tagline (optional)','Couleur principale':'Main color','Retirer':'Remove','Apparence':'Appearance','Thème':'Theme','Automatique':'Automatic','Clair':'Light','Sombre':'Dark','Police d’écriture':'Font','Le menu s’affichera avec cette police.':'The menu will use this font.',
+'Taille de l’écriture':'Text size','Petite':'Small','Normale':'Normal','Grande':'Large','Très grande':'Extra large','Langue':'Language','Langue du logiciel et du menu':'Software and menu language','Les clients peuvent aussi changer la langue et la taille depuis le menu.':'Customers can also change the language and text size from the menu.',
+'Paiement':'Payment','Devise':'Currency','Numéro Mobile Money (affiché sur l’addition)':'Mobile Money number (shown on the bill)','Enregistré ✓':'Saved ✓','Moderne (système)':'Modern (system)','Nunito (arrondie)':'Nunito (rounded)','Playfair Display (élégante)':'Playfair Display (elegant)','Lora (classique)':'Lora (classic)',
+'Scannez pour voir le menu et commander':'Scan to view the menu and order','Un seul QR code pour tout le restaurant.':'One QR code for the whole restaurant.','Le client scanne, indique son numéro de table, puis commande. Imprimez cette page et posez le QR code sur chaque table.':'Customers scan, enter their table number, then order. Print this page and place the QR code on every table.',
+'Imprimer':'Print','Lien privé de la cuisine':'Private kitchen link','Ouvrez ce lien une seule fois sur l’écran de la cuisine : aucun mot de passe à taper. Ne le donnez pas aux clients.':'Open this link once on the kitchen screen: no password to type. Do not share it with customers.','Changer le lien':'Change link','Les écrans de cuisine devront rouvrir le nouveau lien. Continuer ?':'Kitchen screens will need to reopen the new link. Continue?',
+'Le menu de votre restaurant sur le téléphone de vos clients':'Your restaurant menu on your customers’ phones','Créer mon restaurant':'Create my restaurant','Un lien et un QR code uniques. Vous personnalisez ensuite le nom, le logo et les couleurs.':'A unique link and QR code. You then customize the name, logo and colors.','Lien du restaurant':'Restaurant link','Type d’établissement':'Type of venue','Café / salon de thé':'Café / tea room','Menu vide (je le remplis moi-même)':'Empty menu (I will fill it myself)','Clé de création':'Creation key','Créer':'Create',
+'Ce lien est déjà pris':'This link is already taken','Lien : 3 à 30 lettres minuscules, chiffres ou tirets':'Link: 3 to 30 lowercase letters, digits or hyphens','Mot de passe directeur : 6 caractères minimum':'Management password: 6 characters minimum',
+'Tous les restaurants':'All restaurants','Vue d’ensemble':'Overview','Restaurants inscrits':'Registered restaurants','Commandes aujourd’hui':'Orders today','Ventes aujourd’hui':'Sales today','Ventes 7 jours':'Sales, 7 days','Inscrit le':'Registered on','Commandes':'Orders','Ventes du jour':'Sales today','7 jours':'7 days','Plat n°1':'Top dish','Dernière commande':'Last order','Aucun restaurant inscrit.':'No registered restaurants.','Mot de passe administrateur':'Administrator password'};
+const RX=[[/^Commander · (\d+) articles? · (.*)$/,(m,n,t)=>`Order · ${n} item${n>1?'s':''} · ${t}`],[/^Addition à régler : (.*)$/,(m,t)=>`Bill to pay: ${t}`],
+ [/^Mobile Money : envoyez (.*) au (.*) en indiquant votre numéro de table\.$/,(m,a,n)=>`Mobile Money: send ${a} to ${n}, quoting your table number.`],[/^(.*) ✓ payé$/,(m,t)=>`${t} ✓ paid`],
+ [/^(Nouvelles|En préparation|À servir) \((\d+)\)$/,(m,k,n)=>({'Nouvelles':'New','En préparation':'Preparing','À servir':'To serve'}[k])+` (${n})`],[/^Modifier « (.*) »$/,(m,t)=>`Edit “${t}”`]];
+const trs=s=>{if(lang==='fr'||!s)return s;const k=s.trim();if(!k)return s;if(EN[k]!==undefined)return s.replace(k,EN[k]);for(const[r,f]of RX){const m=k.match(r);if(m)return s.replace(k,f(...m))}return s};
+const trDom=n=>{if(lang==='fr'||!n)return;if(n.nodeType===3){const v=trs(n.nodeValue);if(v!==n.nodeValue)n.nodeValue=v;return}
+  if(n.nodeType!==1||/^(SCRIPT|STYLE)$/.test(n.tagName))return;if(n.placeholder){const v=trs(n.placeholder);if(v!==n.placeholder)n.placeholder=v}n.childNodes.forEach(trDom)};
+const MO={childList:true,subtree:true,characterData:true},mo=new MutationObserver(ms=>{if(lang==='fr')return;mo.disconnect();ms.forEach(m=>{m.addedNodes.forEach(trDom);if(m.type==='characterData')trDom(m.target)});mo.observe(document.body,MO)});
+mo.observe(document.body,MO);
+
+const resize=(f,m,t)=>new Promise(ok=>{const r=new FileReader;r.onload=()=>{const im=new Image;im.onload=()=>{const s=Math.min(1,m/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);ok(c.toDataURL(t,.72))};im.src=r.result};r.readAsDataURL(f)});
+
+const store={
+  async load(c){try{const d=await api('GET','/'+c+(c==='orders'&&!tok?'?ids='+mine.join(','):''));
+    if(c==='menu')menu=d;else if(c==='orders')orders=d;else{const m=d.find(x=>x.id==='main');if(m){cfg={...cfg,...m};brand()}}render()}catch(e){}},
+  async set(c,id,x){try{await api('PUT','/'+c+'/'+id,x);this.load(c);return true}catch(e){toast(e.message);return false}},
+  async del(c,id){try{await api('DELETE','/'+c+'/'+id);this.load(c)}catch(e){toast(e.message)}}
+};
+function live(){const es=new EventSource('/api/r/'+slug+'/stream'+(tok?'?token='+tok:''));es.addEventListener('change',e=>store.load(e.data));es.onopen=()=>['menu','orders','settings'].forEach(c=>store.load(c));
+  setInterval(()=>{if(!document.hidden&&(view!=='client'||mine.length))store.load('orders')},20000)} // filet de sécurité si le temps réel est coupé par l’hébergeur
+
+(async()=>{
+  if(view==='create')return buildCreate();
+  if(view==='admin')return adminStart();
+  try{const rs=await fetch('/api/r/'+slug+'/status');if(!rs.ok)throw 0;sub=await rs.json()}catch(e){return $('#app').innerHTML='<h1>Restaurant introuvable</h1>'}
+  if(sub.state!=='active')return showInactive(sub);
+  try{await store.load('settings');if(!cfg.name)throw 0}catch(e){return $('#app').innerHTML='<h1>Restaurant introuvable</h1>'}
+  if(view!=='client'){const m=tok?await api('GET','/me').catch(()=>({})):{};const r=m.role;if(!(view==='directeur'?r==='directeur':r==='cuisine'||r==='directeur')){
+    if(view==='directeur')return buildLogin();
+    if(!P[3])return $('#app').innerHTML='<h1>Écran cuisine</h1><p class="mu">Ouvrez le lien privé de la cuisine, donné par le directeur (Gestion › QR code).</p><p><a href="/r/'+esc(slug)+'/gestion">Je suis le directeur</a></p>';
+    try{const rr=await fetch('/api/r/'+slug+'/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({role:'cuisine',secret:P[3]})}),j=await rr.json();if(!rr.ok)throw 0;ls('tok_'+slug,j.token);tok=j.token}
+    catch(e){return $('#app').innerHTML='<h1>Lien invalide</h1><p class="mu">Demandez le nouveau lien au directeur.</p>'}}}
+  build();live();
+})();
+
+function buildCreate(){$('#top').innerHTML=heroHTML({name:'Commande QR',tagline:'Le menu de votre restaurant sur le téléphone de vos clients',color:'#c2410c'});
+  $('#app').innerHTML=`<h1>Créer mon restaurant</h1><p class="mu">Un lien et un QR code uniques. Vous personnalisez ensuite le nom, le logo et les couleurs.</p><div class="card"><div class="f">
+  <label>Nom du restaurant<br><input id="a1" style="width:100%"></label><label>Lien du restaurant<br><input id="a2" style="width:100%" placeholder="chez-maman"></label><span class="mu" id="pv"></span>
+  <label>Type d’établissement<br><select id="a6" style="width:100%"><option value="restaurant">Restaurant</option><option value="cafe">Café / salon de thé</option><option value="fastfood">Fast-food</option><option value="bar">Bar / lounge</option><option value="vide">Menu vide (je le remplis moi-même)</option></select></label>
+  <label>Mot de passe de gestion<br><input id="a3" type="password" style="width:100%"></label>
+  <label>Votre numéro de téléphone (WhatsApp si possible)<br><input id="a7" type="tel" style="width:100%" placeholder="06 000 00 00"></label>
+  <label id="kl" style="display:none">Clé de création<br><input id="a5" style="width:100%"></label><button id="ab">Créer</button></div></div>`;
+  const pv=()=>$('#pv').textContent=location.origin+'/r/'+($('#a2').value||'…');$('#a2').oninput=pv;pv();
+  $('#ab').onclick=async()=>{const b={name:$('#a1').value,slug:$('#a2').value,type:$('#a6').value,dirPassword:$('#a3').value,phone:$('#a7').value,key:$('#a5').value};
+    const r=await fetch('/api/restaurants',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)}),j=await r.json();
+    if(r.status===403)$('#kl').style.display='block';if(!r.ok)return toast(j.error);
+    $('#app').innerHTML=`<div class="card"><h1>✅ Demande envoyée</h1><p>Votre restaurant <b>${esc(b.name||j.slug)}</b> est créé. Il sera activé dès que l’administrateur aura validé votre accès.</p>${j.contact?`<p>Contact : <b>${esc(j.contact)}</b></p>`:''}<p class="mu">Votre adresse : ${esc(location.origin)}/r/${esc(j.slug)}/gestion</p><a href="/r/${esc(j.slug)}/gestion">Voir l’état de ma demande</a></div>`}}
+function showInactive(st){$('#barwrap').innerHTML='';$('#top').innerHTML=heroHTML({name:st.name||'',color:st.color||'#c2410c'});$('#app').className='';
+  const d=st.until?new Date(st.until).toLocaleDateString(LOC()):'',c=st.contact?`<p>Contact : <b>${esc(st.contact)}</b></p>`:'',
+  M={pending:['⏳ En attente de validation','Votre demande est enregistrée. Votre restaurant sera activé dès que l’administrateur aura validé votre accès.'],expired:['Abonnement terminé','Votre période d’utilisation est terminée'+(d?' (le '+d+')':'')+'. Contactez l’administrateur pour la renouveler.'],suspended:['Accès suspendu','L’accès de ce restaurant a été suspendu. Contactez l’administrateur.']}[st.state]||['Service indisponible','Contactez l’administrateur.'];
+  $('#app').innerHTML=view==='directeur'?`<div class="card"><h1>${M[0]}</h1><p>${M[1]}</p>${c}</div>`:`<div class="card"><h1>Service momentanément indisponible</h1><p class="mu">Ce restaurant n’est pas disponible pour le moment. Merci de vous adresser au personnel.</p></div>`}
+const subCard=()=>{if(!sub||!sub.until)return'';const n=Math.max(0,Math.ceil((sub.until-Date.now())/864e5)),w=n<=7;return`<div class="card"${w?' style="border-color:var(--wa)"':''}><b>Abonnement</b> : actif jusqu’au ${new Date(sub.until).toLocaleDateString(LOC())} (${n} jour${n>1?'s':''} restant${n>1?'s':''})${w&&sub.contact?`<div class="mu">Pensez à renouveler : ${esc(sub.contact)}</div>`:''}</div>`};
+function buildLogin(){$('#app').innerHTML=`<div class="card"><div class="f"><b>Espace de gestion</b><input id="lg" type="password" placeholder="Mot de passe de gestion"><button id="lb">Entrer</button></div></div>`;
+  const go=async()=>{try{const r=await fetch('/api/r/'+slug+'/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({role:'directeur',secret:$('#lg').value})}),j=await r.json();if(!r.ok)throw new Error(j.error);ls('tok_'+slug,j.token);tok=j.token;build();live()}catch(e){toast(e.message)}};
+  $('#lb').onclick=go;$('#lg').onkeydown=e=>{if(e.key==='Enter')go()}}
+
+function build(){
+  const a=$('#app');$('#barwrap').innerHTML='';a.className=view==='client'?'':'wide';brand();
+  if(view==='client'){a.innerHTML=`<div class="row" style="justify-content:flex-end;gap:6px"><button class="g q" data-l="fr">FR</button><button class="g q" data-l="en">EN</button><button class="g q" id="sm1">A−</button><button class="g q" id="sp1">A+</button></div><div class="card row"><label for="tb"><b>Votre numéro de table</b></label><input id="tb" type="number" min="1" inputmode="numeric" style="width:90px" value="${esc(table)}"></div><div id="er" class="mu" style="color:var(--ac)"></div><nav class="chips" id="ch"></nav><div id="mn"></div><h2>Vos commandes</h2><div id="my"></div>`;
+    $('#tb').oninput=e=>{table=e.target.value;$('#er').textContent='';ls('table_'+slug,table)};
+    a.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{ls('lang_'+slug,b.dataset.l);location.reload()});
+    const sz=d=>{const o=['sm','md','lg','xl'],c=ls('size_'+slug)||cfg.size||'md';ls('size_'+slug,o[Math.min(3,Math.max(0,o.indexOf(c)+d))]);look(cfg)};$('#sm1').onclick=()=>sz(-1);$('#sp1').onclick=()=>sz(1)}
+  if(view==='cuisine')a.innerHTML=`<p class="mu">Le son retentit à chaque nouvelle commande.</p><div class="cols" id="kc"></div><h2>💰 Additions à encaisser</h2><div class="cols" id="bills"></div>`;
+  if(view==='directeur'){a.innerHTML=`<div class="tabs">${[['dash','📊 Tableau de bord'],['menu','🍽️ Menu'],['set','⚙️ Paramètres'],['qr','📱 QR code']].map(t=>`<button data-t="${t[0]}">${t[1]}</button>`).join('')}<button class="g" id="lo" style="margin-left:auto">Déconnexion</button></div><div id="dc"></div>`;
+    $('#lo').onclick=()=>{ls('tok_'+slug,null);location.reload()};a.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{tab=b.dataset.t;ls('tab_'+slug,tab);buildTab();render()});buildTab()}
+}
+function resetForm(){editId=null;imgTmp=undefined;['nn','np','nc','nd'].forEach(i=>$('#'+i).value='');$('#ni').value='';$('#na2').checked=true;$('#mt').textContent='Ajouter un plat';$('#nx').style.display=$('#nrm').style.display='none'}
+function buildTab(){
+  document.querySelectorAll('[data-t]').forEach(b=>b.className=b.dataset.t===tab?'on':'');look(cfg);const d=$('#dc');
+  if(tab==='menu'){editId=null;imgTmp=undefined;d.innerHTML=`<div class="card"><b id="mt">Ajouter un plat</b><div class="mf"><input id="nn" placeholder="Nom du plat"><input id="np" type="number" min="0" placeholder="Prix"><input id="nc" list="cl" placeholder="Catégorie"><datalist id="cl"></datalist><input id="nd" class="full" maxlength="140" placeholder="Description (facultatif)"><label class="full mu">Photo (facultatif)<br><input id="ni" type="file" accept="image/*"></label><label><input type="checkbox" id="na2" checked> Disponible</label></div>
+    <div class="row" style="justify-content:flex-start;margin-top:10px"><button id="na">Enregistrer</button><button class="g" id="nx" style="display:none">Annuler</button><button class="g" id="nrm" style="display:none">Retirer la photo</button></div></div><div id="ml"></div>`;
+    $('#ni').onchange=async e=>{const f=e.target.files[0];if(f)imgTmp=await resize(f,360,'image/jpeg')};$('#nx').onclick=resetForm;$('#nrm').onclick=()=>{imgTmp='';$('#ni').value='';toast('Photo retirée à l’enregistrement',1)};
+    $('#na').onclick=async()=>{const n=$('#nn').value.trim(),pv=$('#np').value;if(!n||pv===''||!(+pv>=0))return toast('Nom et prix requis');const old=menu.find(x=>x.id===editId);
+      const doc={name:n,price:+pv,cat:$('#nc').value.trim()||'Plats',desc:$('#nd').value.trim(),img:imgTmp!==undefined?imgTmp:(old&&old.img)||'',avail:$('#na2').checked};
+      if(await store.set('menu',editId||'m'+Date.now().toString(36),doc))resetForm()}}
+  if(tab==='set'){logoTmp=null;const SW=['#c2410c','#b91c1c','#be185d','#7c3aed','#1d4ed8','#0f766e','#15803d','#a16207','#111827'],op=(v,l,c)=>`<option value="${v}"${v===c?' selected':''}>${l}</option>`;
+    d.innerHTML=`<div id="pv2"></div>
+    <div class="card"><b>Identité</b><div class="f" style="margin-top:10px;max-width:520px">
+    <label>Nom du restaurant<br><input id="sn" style="width:100%" value="${esc(cfg.name)}"></label>
+    <label>Slogan (facultatif)<br><input id="sg" style="width:100%" maxlength="80" value="${esc(cfg.tagline||'')}"></label>
+    <div>Couleur principale<div class="sw">${SW.map(c=>`<button type="button" class="swb" data-c="${c}" style="background:${c}"></button>`).join('')}<input id="sc" type="color" value="${esc(okC(cfg.color))}"></div></div>
+    <div>Logo<div class="row" style="justify-content:flex-start;margin-top:4px"><input id="sl" type="file" accept="image/*"><button type="button" class="g" id="srm">Retirer</button></div></div></div></div>
+    <div class="card"><b>Apparence</b><div class="f" style="margin-top:10px;max-width:520px">
+    <label>Thème<br><select id="st" style="width:100%">${op('auto','Automatique',cfg.theme||'auto')}${op('light','Clair',cfg.theme)}${op('dark','Sombre',cfg.theme)}</select></label>
+    <label>Police d’écriture<br><select id="sf" style="width:100%">${Object.entries(FONTS).map(([k,f])=>op(k,f[0],cfg.font||'system')).join('')}</select></label><span class="mu">Le menu s’affichera avec cette police.</span>
+    <label>Taille de l’écriture<br><select id="sz" style="width:100%">${op('sm','Petite',cfg.size)}${op('md','Normale',cfg.size||'md')}${op('lg','Grande',cfg.size)}${op('xl','Très grande',cfg.size)}</select></label></div></div>
+    <div class="card"><b>Langue</b><div class="f" style="margin-top:10px;max-width:520px"><label>Langue du logiciel et du menu<br><select id="sla" style="width:100%">${op('fr','Français',cfg.lang||'fr')}${op('en','English',cfg.lang)}</select></label><span class="mu">Les clients peuvent aussi changer la langue et la taille depuis le menu.</span></div></div>
+    <div class="card"><b>Paiement</b><div class="f" style="margin-top:10px;max-width:520px"><label>Devise<br><input id="sy" style="width:120px" maxlength="8" value="${esc(cfg.currency||'FCFA')}"></label>
+    <label>Numéro Mobile Money (affiché sur l’addition)<br><input id="sm" style="width:100%" placeholder="MTN 06 xxx xx xx · Airtel 05 xxx xx xx" value="${esc(cfg.momo||'')}"></label></div></div><button id="ss">Enregistrer</button>`;
+    const prev=()=>{$('#pv2').innerHTML=heroHTML({name:$('#sn').value||'Mon restaurant',tagline:$('#sg').value,color:$('#sc').value,logo:logoTmp!==null?logoTmp:cfg.logo},'Aperçu');look({font:$('#sf').value,size:$('#sz').value,theme:$('#st').value})};
+    ['sn','sg','sc','sf','sz','st'].forEach(i=>$('#'+i).oninput=prev);d.querySelectorAll('.swb').forEach(b=>b.onclick=()=>{$('#sc').value=b.dataset.c;prev()});
+    $('#sl').onchange=async e=>{const f=e.target.files[0];if(f){logoTmp=await resize(f,200,'image/png');prev()}};$('#srm').onclick=()=>{logoTmp='';$('#sl').value='';prev()};prev();
+    $('#ss').onclick=async()=>{const nl=$('#sla').value,ch=nl!==(cfg.lang||'fr');if(await store.set('settings','main',{name:$('#sn').value.trim()||slug,tagline:$('#sg').value.trim(),color:$('#sc').value,logo:logoTmp!==null?logoTmp:(cfg.logo||''),momo:$('#sm').value.trim(),currency:$('#sy').value.trim()||'FCFA',lang:nl,font:$('#sf').value,size:$('#sz').value,theme:$('#st').value})){toast('Enregistré ✓',1);if(ch)setTimeout(()=>location.reload(),700)}}}
+  if(tab==='qr'){const u=location.origin+'/r/'+slug;d.innerHTML=`<div class="card" style="text-align:center"><div class="qh">${esc(cfg.name)}</div><p class="mu" style="margin-bottom:10px">Scannez pour voir le menu et commander</p><div class="qc" id="qq"></div><p style="margin-top:10px"><b>Un seul QR code pour tout le restaurant.</b></p><p class="mu">Le client scanne, indique son numéro de table, puis commande. Imprimez cette page et posez le QR code sur chaque table.</p><p class="mu" style="word-break:break-all">${esc(u)}</p><button class="noprint" onclick="window.print()">Imprimer</button></div><div class="card noprint" id="kl2"></div>`;
+    try{new QRCode($('#qq'),{text:u,width:220,height:220})}catch(e){}kitLink(u)}
+}
+async function kitLink(u){const c=$('#kl2');if(!c)return;try{const j=await api('GET','/kitchen-key'),l=u+'/cuisine/'+j.key;
+  c.innerHTML=`<b>Lien privé de la cuisine</b><div class="mu" style="word-break:break-all;margin:6px 0"><a href="${esc(l)}">${esc(l)}</a></div><div class="mu">Ouvrez ce lien une seule fois sur l’écran de la cuisine : aucun mot de passe à taper. Ne le donnez pas aux clients.</div><button class="g" id="kr" style="margin-top:8px">Changer le lien</button>`;
+  $('#kr').onclick=async()=>{if(confirm(trs('Les écrans de cuisine devront rouvrir le nouveau lien. Continuer ?'))){await api('POST','/kitchen-key/reset');kitLink(u)}}}catch(e){}}
+function render(){if(view==='client')renderClient();if(view==='cuisine'){renderKitchen();renderBills()}if(view==='directeur'){if(tab==='dash')renderDash();if(tab==='menu')renderMenu()}}
+const cats=l=>[...new Set(l.map(x=>x.cat))];const isImg=s=>/^data:image\//.test(s||'');
+function renderClient(){
+  const mn=$('#mn');if(!mn)return;const cs=cats(menu);$('#ch').innerHTML=cs.map((c,i)=>`<a href="#c${i}">${esc(c)}</a>`).join('');
+  mn.innerHTML=cs.map((c,i)=>`<h2 id="c${i}">${esc(c)}</h2>`+menu.filter(x=>x.cat===c).map(x=>{const out=x.avail===false,q=cart[x.id]||0;
+    return`<div class="card dish${out?' out':''}"><div class="t"><b>${esc(x.name)}</b>${x.desc?`<p class="mu">${esc(x.desc)}</p>`:''}<div class="row"><b class="pr">${fmt(x.price)}</b>${out?'<span class="st served">Épuisé</span>':`<div class="step"><button class="g q" data-d="${esc(x.id)}">−</button><b>${q}</b><button class="q" data-u="${esc(x.id)}">+</button></div>`}</div></div>${isImg(x.img)?`<img src="${esc(x.img)}" alt="">`:''}</div>`}).join('')).join('')||'<p class="mu">Le menu arrive bientôt.</p>';
+  mn.querySelectorAll('[data-u]').forEach(b=>b.onclick=()=>{cart[b.dataset.u]=(cart[b.dataset.u]||0)+1;renderClient()});
+  mn.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{const k=b.dataset.d;if(cart[k]>1)cart[k]--;else delete cart[k];renderClient()});
+  const l=menu.filter(x=>x.avail!==false),n=l.reduce((a,x)=>a+(cart[x.id]||0),0),t=l.reduce((a,x)=>a+(cart[x.id]||0)*x.price,0);
+  $('#barwrap').innerHTML=n?`<div class="bar"><button id="go">Commander · ${n} article${n>1?'s':''} · ${fmt(t)}</button></div>`:'';
+  if(n)$('#go').onclick=async()=>{if(!String(table).trim()){$('#er').textContent='Indiquez d’abord votre numéro de table.';$('#tb').focus();window.scrollTo(0,0);return}
+    const id='o'+Date.now().toString(36)+Math.random().toString(36).slice(2,5);mine=[...mine,id].slice(-20);ls('mine_'+slug,JSON.stringify(mine));
+    const ok=await store.set('orders',id,{table:String(table).trim(),items:l.filter(x=>cart[x.id]).map(x=>({id:x.id,qty:cart[x.id]}))});if(ok){cart={};renderClient()}};
+  const my=orders.filter(o=>mine.includes(o.id)).sort((a,b)=>b.ts-a.ts);
+  const due=my.filter(o=>!o.pay).reduce((a,o)=>a+o.total,0),bill=due?`<div class="card"><b>Addition à régler : ${fmt(due)}</b><div class="mu" style="margin-top:6px">${cfg.momo?`Mobile Money : envoyez ${fmt(due)} au ${esc(cfg.momo)} en indiquant votre numéro de table.<br>`:''}Ou payez en espèces quand le serveur apporte l’addition.</div></div>`:'';
+  $('#my').innerHTML=bill+(my.length?my.map(o=>`<div class="card"><div class="row"><span class="st ${o.status}">${STL[o.status]||o.status}</span><b>${fmt(o.total)}${o.pay?' ✓ payé':''}</b></div><div class="mu" style="margin-top:6px">${o.items.map(i=>i.qty+' × '+esc(i.name)).join('<br>')}</div></div>`).join(''):'<p class="mu">Aucune commande pour l’instant.</p>');
+}
+async function payIds(ids,pay){try{await Promise.all(ids.map(i=>api('PUT','/orders/'+i,{pay})));store.load('orders')}catch(e){toast(e.message)}}
+function renderBills(){const b=$('#bills');if(!b)return;const g={};orders.filter(o=>!o.pay).forEach(o=>(g[o.table]=g[o.table]||[]).push(o));const ts=Object.keys(g).sort((a,b)=>a-b);
+  b.innerHTML=ts.length?ts.map(t=>{const l=g[t],tot=l.reduce((a,o)=>a+o.total,0),it={};l.forEach(o=>o.items.forEach(i=>it[i.name]=(it[i.name]||0)+i.qty));
+    return`<div class="card"><div class="row"><span class="tb">Table ${esc(t)}</span><b>${fmt(tot)}</b></div><div class="mu" style="margin:6px 0 10px">${Object.entries(it).map(([n,q])=>q+' × '+esc(n)).join(', ')}</div><div class="row"><button data-p="cash" data-tb="${esc(t)}">Espèces reçues</button><button class="g" data-p="momo" data-tb="${esc(t)}">Mobile Money reçu</button></div></div>`}).join(''):'<p class="mu">Aucune addition en attente.</p>';
+  b.querySelectorAll('[data-p]').forEach(x=>x.onclick=()=>payIds(g[x.dataset.tb].map(o=>o.id),x.dataset.p))}
+function beep(){try{const a=new(window.AudioContext||window.webkitAudioContext)(),o=a.createOscillator();o.connect(a.destination);o.frequency.value=880;o.start();o.stop(a.currentTime+.35)}catch(e){}}
+function renderKitchen(){
+  const k=$('#kc');if(!k)return;const now=Date.now(),nn=orders.filter(o=>o.status==='new').length;if(lastNew>=0&&nn>lastNew)beep();lastNew=nn;
+  k.innerHTML=[['new','Nouvelles','prep','Préparer'],['prep','En préparation','ready','Prête'],['ready','À servir','served','Servie']].map(([s,t,nx,lb])=>{const l=orders.filter(o=>o.status===s).sort((a,b)=>a.ts-b.ts);
+    return`<div><h2 class="${s}">${t} (${l.length})</h2>`+l.map(o=>`<div class="card"><div class="row"><span class="tb">Table ${esc(o.table)}</span><span class="mu">${Math.max(0,Math.round((now-o.ts)/60000))} min</span></div><div style="margin:8px 0">${o.items.map(i=>`<div><b>${i.qty} ×</b> ${esc(i.name)}</div>`).join('')}</div><button data-o="${esc(o.id)}" data-n="${nx}" style="width:100%">${lb}</button></div>`).join('')+'</div>'}).join('');
+  k.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>store.set('orders',b.dataset.o,{status:b.dataset.n}));
+}
+setInterval(()=>{if(view==='cuisine')renderKitchen()},30000);
+function renderMenu(){const m=$('#ml');if(!m)return;const dl=$('#cl');if(dl)dl.innerHTML=cats(menu).map(c=>`<option value="${esc(c)}">`).join('');
+  m.innerHTML=cats(menu).map(c=>`<h2>${esc(c)}</h2>`+menu.filter(x=>x.cat===c).map(x=>`<div class="card row"><div class="row" style="justify-content:flex-start;min-width:0">${isImg(x.img)?`<img class="thumb" src="${esc(x.img)}" alt="">`:''}<div style="min-width:0"><b>${esc(x.name)}</b>${x.avail===false?' <span class="st served">Épuisé</span>':''}<div class="mu">${fmt(x.price)}${x.desc?' · '+esc(x.desc):''}</div></div></div>
+    <div class="row" style="flex-wrap:wrap;justify-content:flex-end"><button class="g" data-e="${esc(x.id)}">Modifier</button><button class="g" data-a="${esc(x.id)}">${x.avail===false?'Remettre':'Épuisé'}</button><button class="g" data-x="${esc(x.id)}">Supprimer</button></div></div>`).join('')).join('')||'<p class="mu">Menu vide : ajoutez votre premier plat ci-dessus.</p>';
+  m.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>{if(confirm(trs('Supprimer ce plat ?')))store.del('menu',b.dataset.x)});
+  m.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{const x=menu.find(y=>y.id===b.dataset.a);if(x){const{id,ts,...r}=x;store.set('menu',id,{...r,avail:x.avail===false})}});
+  m.querySelectorAll('[data-e]').forEach(b=>b.onclick=()=>{const x=menu.find(y=>y.id===b.dataset.e);if(!x)return;editId=x.id;imgTmp=undefined;$('#nn').value=x.name;$('#np').value=x.price;$('#nc').value=x.cat;$('#nd').value=x.desc||'';$('#na2').checked=x.avail!==false;
+    $('#mt').textContent='Modifier « '+x.name+' »';$('#nx').style.display='';$('#nrm').style.display=isImg(x.img)?'':'none';$('#mt').scrollIntoView({behavior:'smooth',block:'center'})})}
+function bars(d){const mx=Math.max(1,...d.map(x=>x.v));return`<div class="bars">${d.map(x=>`<div title="${fmt(x.v)}"><i style="height:${Math.round(x.v/mx*85)}%"></i>${esc(x.l)}</div>`).join('')}</div>`}
+function renderDash(){
+  const d=$('#dc');if(!d)return;const t0=new Date();t0.setHours(0,0,0,0);const T=t0.getTime(),td=orders.filter(o=>o.ts>=T),sum=l=>l.reduce((a,o)=>a+(o.total||0),0);
+  const top={};td.forEach(o=>o.items.forEach(i=>top[i.name]=(top[i.name]||0)+i.qty));const tl=Object.entries(top).sort((a,b)=>b[1]-a[1]).slice(0,5);
+  const days=[...Array(7)].map((_,i)=>{const s=T-(6-i)*864e5;return{l:new Date(s).toLocaleDateString(LOC(),{weekday:'short'}),v:sum(orders.filter(o=>o.ts>=s&&o.ts<s+864e5))}});
+  const hrs=[...Array(24)].map((_,h)=>({l:h%3?'':h+'h',v:sum(td.filter(o=>new Date(o.ts).getHours()===h))}));
+  d.innerHTML=`${subCard()}<div class="stats"><div class="card"><span class="mu">Ventes du jour</span><b>${fmt(sum(td))}</b></div><div class="card"><span class="mu">Commandes du jour</span><b>${td.length}</b></div><div class="card"><span class="mu">Panier moyen</span><b>${td.length?fmt(sum(td)/td.length):'–'}</b></div><div class="card"><span class="mu">En cours</span><b>${orders.filter(o=>o.status!=='served').length}</b></div><div class="card"><span class="mu">Espèces encaissées</span><b>${fmt(sum(td.filter(o=>o.pay==='cash')))}</b></div><div class="card"><span class="mu">Mobile Money encaissé</span><b>${fmt(sum(td.filter(o=>o.pay==='momo')))}</b></div><div class="card"><span class="mu">Non encaissé</span><b>${fmt(sum(td.filter(o=>!o.pay)))}</b></div></div>
+  <h2>Ventes par heure (aujourd’hui)</h2><div class="card">${bars(hrs)}</div><h2>Ventes des 7 derniers jours</h2><div class="card">${bars(days)}</div>
+  <h2>Plats les plus commandés</h2><div class="card">${tl.length?tl.map(x=>`<div class="row"><span>${esc(x[0])}</span><b>${x[1]}</b></div>`).join(''):'<span class="mu">Pas encore de commande aujourd’hui.</span>'}</div>
+  <h2>Dernières commandes</h2>${td.length?[...td].sort((a,b)=>b.ts-a.ts).slice(0,10).map(o=>`<div class="card row"><div><b>Table ${esc(o.table)}</b> <span class="mu">${new Date(o.ts).toLocaleTimeString(LOC(),{hour:'2-digit',minute:'2-digit'})}</span><div class="mu">${o.items.map(i=>i.qty+' × '+esc(i.name)).join(', ')}</div></div><div style="text-align:right"><b>${fmt(o.total)}</b><br><span class="st ${o.status}">${STL[o.status]||o.status}</span> <span class="mu">${o.pay==='cash'?'Espèces':o.pay==='momo'?'Mobile Money':'Non payé'}</span></div></div>`).join(''):'<p class="mu">Aucune commande aujourd’hui.</p>'}`;
+}
+
+/* espace administrateur de la plateforme */
+function adminTop(){$('#top').innerHTML=heroHTML({name:'Administration',tagline:'Tous les restaurants',color:'#111827'})}
+function adminStart(){adminTop();ls('tok_admin')?adminLoad():adminLogin()}
+function adminLogin(){$('#app').className='';$('#app').innerHTML=`<div class="card"><div class="f"><b>Mot de passe administrateur</b><input id="lg" type="password"><button id="lb">Entrer</button></div></div>`;
+  const go=async()=>{try{const r=await fetch('/api/admin/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({secret:$('#lg').value})}),j=await r.json();if(!r.ok)throw new Error(j.error);ls('tok_admin',j.token);adminLoad()}catch(e){toast(e.message)}};
+  $('#lb').onclick=go;$('#lg').onkeydown=e=>{if(e.key==='Enter')go()}}
+async function adminLoad(){try{const r=await fetch('/api/admin/stats',{headers:{Authorization:'Bearer '+ls('tok_admin')}});if(r.status===401||r.status===503){ls('tok_admin',null);const j=await r.json();toast(j.error);return adminLogin()}
+  adminRender(await r.json());clearTimeout(adminLoad.h);adminLoad.h=setTimeout(adminLoad,30000)}catch(e){toast('Connexion impossible')}}
+const STB={pending:['À valider','wa'],active:['Actif','ok'],expired:['Expiré','new'],suspended:['Suspendu','served']};
+async function adminAct(slug,b){try{const r=await fetch('/api/admin/restaurants/'+slug,{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+ls('tok_admin')},body:JSON.stringify(b)}),j=await r.json();if(!r.ok)throw new Error(j.error);toast('Fait ✓',1);adminLoad()}catch(e){toast(e.message)}}
+function adminRender(d){const S=k=>d.reduce((a,x)=>a+x[k],0),a=$('#app'),now=Date.now(),dt=ms=>new Date(ms).toLocaleDateString(LOC());a.className='wide';
+  d.sort((x,y)=>(y.state==='pending')-(x.state==='pending')||y.salesToday-x.salesToday);const np=d.filter(x=>x.state==='pending').length;
+  a.innerHTML=`<div class="row"><h1>Vue d’ensemble</h1><button class="g" id="lo">Déconnexion</button></div>
+  <div class="stats"><div class="card"><span class="mu">Restaurants inscrits</span><b>${d.length}</b></div><div class="card"><span class="mu">À valider</span><b>${np}</b></div><div class="card"><span class="mu">Actifs</span><b>${d.filter(x=>x.state==='active').length}</b></div><div class="card"><span class="mu">Commandes aujourd’hui</span><b>${S('ordersToday')}</b></div><div class="card"><span class="mu">Ventes aujourd’hui</span><b>${fmt(S('salesToday'))}</b></div><div class="card"><span class="mu">Ventes 7 jours</span><b>${fmt(S('sales7'))}</b></div></div>
+  <h2>Restaurants</h2><div class="card" style="overflow-x:auto"><table><tr><th>Restaurant</th><th>État</th><th>Valable jusqu’au</th><th>Commandes</th><th>Ventes du jour</th><th>7 jours</th><th>Total</th><th>Plat n°1</th><th>Dernière commande</th><th>Accès</th></tr>
+  ${d.map(x=>{const n=Math.ceil((x.until-now)/864e5),s=STB[x.state]||STB.pending;return`<tr data-s="${esc(x.slug)}" data-n="${esc(x.note||'')}"><td><a href="/r/${esc(x.slug)}/gestion"><b>${esc(x.name)}</b></a><div class="mu">/r/${esc(x.slug)}${x.phone?' · ☎ '+esc(x.phone):''}</div>${x.note?`<div class="mu">📝 ${esc(x.note)}</div>`:''}</td><td><span class="st ${s[1]}">${s[0]}</span></td><td>${x.until?dt(x.until)+' <span class="mu">('+(n>0?n+' j':'terminé')+')</span>':'–'}</td><td>${x.ordersToday}</td><td><b>${fmt(x.salesToday)}</b></td><td>${fmt(x.sales7)}</td><td>${fmt(x.salesTotal)}</td><td>${esc(x.top||'–')}</td><td>${x.last?new Date(x.last).toLocaleString(LOC(),{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}):'–'}</td>
+  <td><input type="number" class="days" value="30" min="1" max="3650" style="width:70px"> j <button data-act="${x.state==='pending'?'approve':'extend'}">${x.state==='pending'?'Valider':'Prolonger'}</button> ${x.state==='suspended'?'<button class="g" data-act="reactivate">Réactiver</button>':'<button class="g" data-act="suspend">Suspendre</button>'} <button class="g" data-act="note">Note</button> <button class="g" data-act="delete">Supprimer</button></td></tr>`}).join('')||'<tr><td colspan="10" class="mu">Aucun restaurant inscrit.</td></tr>'}</table></div>
+  <p class="mu">Valider ou prolonger ajoute le nombre de jours indiqué (30 jours = 1 mois). Après la date de fin, le restaurant et ses clients n’ont plus accès tant que vous ne prolongez pas.</p>`;
+  a.querySelectorAll('[data-act]').forEach(b=>b.onclick=()=>{const tr=b.closest('tr'),slug=tr.dataset.s,act=b.dataset.act,days=+tr.querySelector('.days').value;
+    if(act==='delete'&&!confirm('Supprimer définitivement ce restaurant et toutes ses données ?'))return;
+    if(act==='note'){const n=prompt('Note (ex. paiement reçu le … : …)',tr.dataset.n||'');if(n===null)return;return adminAct(slug,{action:'note',note:n})}
+    adminAct(slug,{action:act,days})});
+  $('#lo').onclick=()=>{ls('tok_admin',null);location.reload()}}
+</script></body></html>
