@@ -81,7 +81,7 @@ const html=fs.readFileSync(path.join(__dirname,'public','app.html'));
 http.createServer(async(req,res)=>{
   try{
     const u=new URL(req.url,'http://x'),p=u.pathname.split('/').filter(Boolean),ip=(process.env.TRUST_PROXY!=='0'&&String(req.headers['x-forwarded-for']||'').split(',')[0].trim())||req.socket.remoteAddress; // derrière un proxy (HTTPS), l'IP du client est dans X-Forwarded-For;
-    if(p[0]==='healthz'||p[0]==='health'){return send(res,200,{ok:true,uptime:Math.round(process.uptime())})}
+    if(p[0]==='healthz'||p[0]==='health'){return send(res,200,{ok:true,uptime:Math.round(process.uptime()),supabaseUrlSet:Boolean(process.env.SUPABASE_URL),supabaseKeySet:Boolean(process.env.SUPABASE_KEY),lastPush:globalThis.__sbLastPush||'never',lastPull:globalThis.__sbLastPull||'never'})}
     if(!p[0]||p[0]==='r'||p[0]==='admin'){res.writeHead(200,{'Content-Type':'text/html; charset=utf-8',...SEC_HEADERS});return res.end(html)}
     if(p[0]!=='api')return send(res,404,{error:'introuvable'});
     // création d'un restaurant
@@ -417,9 +417,9 @@ async function supabasePull(){
   if(!SUPABASE_URL||!SUPABASE_KEY)return;
   try{
     const res=await fetch(SUPABASE_URL+'/rest/v1/restik_backups?id=eq.latest&select=data',{headers:{apikey:SUPABASE_KEY,Authorization:'Bearer '+SUPABASE_KEY}});
-    if(!res.ok)return console.error('[Supabase] Pull HTTP',res.status);
+    if(!res.ok){globalThis.__sbLastPull='err:'+res.status;return console.error('[Supabase] Pull HTTP',res.status);}
     const rows=await res.json();
-    if(rows&&rows[0]&&rows[0].data){const n=applyDump(rows[0].data);console.log('[Supabase] Données restaurées au démarrage : '+n+' restaurant(s)')}
+    if(rows&&rows[0]&&rows[0].data){const n=applyDump(rows[0].data);globalThis.__sbLastPull='ok:'+n;console.log('[Supabase] Données restaurées au démarrage : '+n+' restaurant(s)')}
   }catch(e){console.error('[Supabase] Erreur pull:',e.message)}
 }
 async function supabasePush(){
@@ -427,7 +427,7 @@ async function supabasePush(){
   try{
     const payload={id:'latest',data:buildDump(),updated_at:new Date().toISOString()};
     const res=await fetch(SUPABASE_URL+'/rest/v1/restik_backups',{method:'POST',headers:{'Content-Type':'application/json',apikey:SUPABASE_KEY,Authorization:'Bearer '+SUPABASE_KEY,Prefer:'resolution=merge-duplicates'},body:JSON.stringify(payload)});
-    if(!res.ok){console.error('[Supabase] Push HTTP',res.status,await res.text().catch(()=>''))}else{console.log('[Supabase] Sauvegarde OK ('+payload.data.restaurants.length+' resto(s))')}
+    if(!res.ok){globalThis.__sbLastPush='err:'+res.status;console.error('[Supabase] Push HTTP',res.status,await res.text().catch(()=>''))}else{globalThis.__sbLastPush='ok:'+payload.data.restaurants.length;console.log('[Supabase] Sauvegarde OK ('+payload.data.restaurants.length+' resto(s))')}
   }catch(e){console.error('[Supabase] Erreur push:',e.message)}
 }
 if(SUPABASE_URL&&SUPABASE_KEY){
